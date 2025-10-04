@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>李华 · 个人练习页</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg"></div>
+
+  <header class="site-header">
+    <div class="logo">李</div>
+    <div class="titles">
+      <h1>李华 · 个人练习页</h1>
+      <p class="sub">HTML · CSS · JavaScript 课后练习</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>欢迎 👋</h2>
+      <p>这是一个最小可运行的练习页，包含样式与交互。点击下方按钮，看看标题会发生什么变化：</p>
+
+      <h3 id="title" class="title-demo">你好，这是测试页面</h3>
+      <div class="actions">
+        <button class="btn primary" onclick="changeText()">✏️ 点我换文字</button>
+        <button class="btn" onclick="location.reload()">🔄 重新加载</button>
+      </div>
+
+      <hr />
+
+      <div class="kpis">
+        <div class="kpi">
+          <div class="kpi-num" id="now"></div>
+          <div class="kpi-label">当前时间</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-num" id="visits">0</div>
+          <div class="kpi-label">访问计数</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">© 2025 李华 · 课程作业演示</footer>
+
+  <script src="main.js"></script>
+  <script>
+    // 小增强：显示时间 + 简单访问计数（本地存储）
+    function tick(){
+      const el = document.getElementById('now');
+      if (el) el.textContent = new Date().toLocaleString();
+    }
+    setInterval(tick, 1000); tick();
+
+    const key = 'visits';
+    const n = Number(localStorage.getItem(key) || 0) + 1;
+    localStorage.setItem(key, String(n));
+    const vc = document.getElementById('visits');
+    if (vc) vc.textContent = n;
+  </script>
+</body>
+</html>

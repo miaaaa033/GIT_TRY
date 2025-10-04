@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript 示例</title>
+</head>
+<body>
+  <h1>用 for 循环打印数组</h1>
+
+  <script>
+    // 定义一个数组
+    let fruits = ["Apple", "Banana", "Cherry", "Orange"];
+
+    // 用 for 循环打印每一个水果
+    for (let i = 0; i < fruits.length; i++) {
+      console.log(fruits[i]);   // 在控制台打印
+    }
+
+    // 你也可以用 for...of 循环，更简洁
+    for (let fruit of fruits) {
+      console.log(fruit);
+    }
+  </script>
+</body>
+</html>
